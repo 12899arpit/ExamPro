@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam — ExamPro</title>
+  <link rel="stylesheet" href="exam_page.css" />
+</head>
+
+<body>
+
+  <!-- Top progress bar -->
+  <div id="progressBar">
+    <div id="progressFill"></div>
+  </div>
+
+  <!-- Background mesh -->
+  <div class="bg-mesh"></div>
+
+  <!-- Brand bar -->
+  <div class="brand-bar">
+    <a href="Dashboard.html" class="brand">
+      <div class="brand-icon">⚡</div>
+      <span class="brand-name">ExamPro</span>
+    </a>
+    <div class="timer-pill" id="timerPill">
+      <span class="t-icon">⏱</span>
+      <span id="timerDisplay">10:00</span>
+    </div>
+  </div>
+
+  <!-- Main layout -->
+  <div class="exam-layout">
+
+    <!-- ── Question card ── -->
+    <div class="question-card">
+      <div class="q-meta">
+        <span class="q-badge" id="qBadge">General</span>
+        <span class="q-counter" id="qCounter">Question 1 of 10</span>
+      </div>
+
+      <p class="q-text" id="qText">Loading question…</p>
+
+      <div class="options" id="optionsContainer"></div>
+
+      <div class="controls">
+        <button class="btn-ghost" id="prevBtn" disabled>← Previous</button>
+        <button class="btn-review" id="reviewBtn">Review</button>
+        <button class="btn-primary" id="nextBtn">Next →</button>
+      </div>
+
+      <button class="btn-submit" id="submitBtn">Submit Exam</button>
+    </div>
+
+    <!-- ── Side panel ── -->
+    <div class="side-panel">
+
+      <!-- Navigator -->
+      <div class="panel-card">
+        <div class="panel-title">Question navigator</div>
+        <div class="nav-grid" id="navGrid"></div>
+        <div class="legend">
+          <div class="legend-item">
+            <div class="legend-dot current"></div>Current
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot answered"></div>Answered
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot review"></div>Marked for review
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot unanswered"></div>Unanswered
+          </div>
+        </div>
+      </div>
+
+      <!-- Live stats -->
+      <div class="panel-card stats-card">
+        <div class="panel-title">Progress</div>
+        <div class="stat-row">
+          <span class="lbl">Answered</span>
+          <span class="val green" id="statAnswered">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="lbl">Unanswered</span>
+          <span class="val red" id="statUnanswered" style="color:var(--danger)">10</span>
+        </div>
+        <div class="stat-row">
+          <span class="lbl">For Review</span>
+          <span class="val amber" id="statReview">0</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Confirm modal ── -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal-box">
+      <div class="modal-icon">📋</div>
+      <div class="modal-title">Submit Exam?</div>
+      <p class="modal-body">Once submitted, you cannot return to this exam. Make sure you've reviewed all your answers.
+      </p>
+      <div class="modal-stats">
+        <div class="modal-stat">
+          <div class="mv green" id="mAnswered">0</div>
+          <div class="ml">Answered</div>
+        </div>
+        <div class="modal-stat">
+          <div class="mv red" id="mUnanswered">0</div>
+          <div class="ml">Skipped</div>
+        </div>
+        <div class="modal-stat">
+          <div class="mv amber" id="mReview">0</div>
+          <div class="ml">Flagged</div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="cancelSubmit">Go back</button>
+        <button class="btn-submit" id="confirmSubmit">Yes, submit</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="exam.js"></script>
+</body>
+
+</html>

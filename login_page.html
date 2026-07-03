@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — ExamPro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Animated background -->
+  <div class="bg-mesh">
+    <div class="bg-dot"></div>
+  </div>
+
+  <div class="card">
+    <!-- Brand -->
+    <div class="brand">
+      <div class="brand-icon">⚡</div>
+      <span class="brand-name">ExamPro</span>
+    </div>
+
+    <h1 class="page-title">Welcome back</h1>
+    <p class="page-sub">Sign in to continue your session</p>
+
+    <!-- Form -->
+    <form id="loginForm" novalidate>
+
+      <!-- Email -->
+      <div class="field" id="fieldEmail">
+        <input type="email" id="email" name="email" placeholder="email" autocomplete="email">
+        <label for="email">Email address</label>
+        <span class="field-msg" id="emailMsg">Please enter a valid email.</span>
+      </div>
+
+      <!-- Password -->
+      <div class="field" id="fieldPassword">
+        <input type="password" id="password" name="password" placeholder="password" autocomplete="current-password">
+        <label for="password">Password</label>
+        <button type="button" class="eye-btn" id="eyeBtn" aria-label="Toggle password visibility">
+          <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+        <span class="field-msg" id="passwordMsg">Password is required.</span>
+      </div>
+
+      <!-- Remember me + Forgot -->
+      <div class="row-meta">
+        <label class="check-label">
+          <input type="checkbox" id="remember">
+          <span class="check-box">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1.5 5L4 7.5L8.5 2.5" stroke="white" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </span>
+          Remember me
+        </label>
+        <a href="#" class="forgot-link">Forgot password?</a>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn-primary" id="loginBtn">
+        <span class="btn-text">Sign in</span>
+        <span class="btn-spinner"><span class="spinner"></span></span>
+      </button>
+
+      <p class="switch-text">Don't have an account? <a href="signUp_page.html">Create one</a></p>
+    </form>
+  </div>
+
+  <script>
+    // ── Helpers ──────────────────────────────────────────────────
+    const $ = id => document.getElementById(id);
+    const fieldEl = id => $('field' + id.charAt(0).toUpperCase() + id.slice(1));
+
+    function setError(fieldId, msg) {
+      const wrap = fieldEl(fieldId);
+      const msgEl = $(fieldId + 'Msg');
+      wrap.classList.add('error');
+      wrap.classList.remove('success');
+      if (msg) msgEl.textContent = msg;
+    }
+    function setSuccess(fieldId) {
+      const wrap = fieldEl(fieldId);
+      wrap.classList.remove('error');
+      wrap.classList.add('success');
+    }
+    function clearState(fieldId) {
+      const wrap = fieldEl(fieldId);
+      wrap.classList.remove('error', 'success');
+    }
+
+    // ── Eye toggle ────────────────────────────────────────────────
+    const eyeOpen = `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>`;
+    const eyeClose = `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>`;
+    let visible = false;
+
+    $('eyeBtn').addEventListener('click', () => {
+      visible = !visible;
+      $('password').type = visible ? 'text' : 'password';
+      $('eyeIcon').innerHTML = visible ? eyeClose : eyeOpen;
+    });
+
+    // ── Ripple ────────────────────────────────────────────────────
+    document.querySelectorAll('.btn-primary').forEach(btn => {
+      btn.addEventListener('click', function (e) {
+        const r = document.createElement('span');
+        r.className = 'ripple';
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - rect.left - size / 2}px;top:${e.clientY - rect.top - size / 2}px`;
+        this.appendChild(r);
+        setTimeout(() => r.remove(), 600);
+      });
+    });
+
+    // ── Inline validation on blur ─────────────────────────────────
+    $('email').addEventListener('blur', () => validateEmail(true));
+    $('password').addEventListener('blur', () => validatePassword(true));
+    $('email').addEventListener('input', () => {
+      if ($('fieldEmail').classList.contains('error')) validateEmail(false);
+    });
+    $('password').addEventListener('input', () => {
+      if ($('fieldPassword').classList.contains('error')) validatePassword(false);
+    });
+
+    function validateEmail(showError) {
+      const v = $('email').value.trim();
+      if (!v) { showError ? setError('email', 'Email is required.') : clearState('email'); return false; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { setError('email', 'Enter a valid email address.'); return false; }
+      setSuccess('email'); return true;
+    }
+    function validatePassword(showError) {
+      const v = $('password').value;
+      if (!v) { showError ? setError('password', 'Password is required.') : clearState('password'); return false; }
+      if (v.length < 6) { setError('password', 'Password must be at least 6 characters.'); return false; }
+      setSuccess('password'); return true;
+    }
+
+    // ── Submit ────────────────────────────────────────────────────
+    $('loginForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const okEmail = validateEmail(true);
+      const okPass = validatePassword(true);
+      if (!okEmail || !okPass) return;
+
+      const btn = $('loginBtn');
+      btn.classList.add('loading');
+
+      await new Promise(r => setTimeout(r, 1400)); // simulate network
+
+      // LocalStorage auth check
+      const users = JSON.parse(localStorage.getItem('exampro_users') || '[]');
+      const email = $('email').value.trim().toLowerCase();
+      const pass = $('password').value;
+      const match = users.find(u => u.email === email && u.password === pass);
+
+      if (!match) {
+        btn.classList.remove('loading');
+        setError('email', 'No account found with these credentials.');
+        setError('password', '');
+        return;
+      }
+
+      // Always save session so dashboard auth-guard passes.
+      // If "Remember me" is checked → localStorage (persists after tab close).
+      // If unchecked → sessionStorage (clears when tab/browser closes).
+      const sessionData = JSON.stringify({
+        email: match.email,
+        firstName: match.firstName,
+        lastName: match.lastName,
+        center: match.center
+      });
+      if ($('remember').checked) {
+        localStorage.setItem('exampro_session', sessionData);
+      } else {
+        sessionStorage.setItem('exampro_session', sessionData);
+        // Remove any stale localStorage session so dashboard reads the right one
+        localStorage.removeItem('exampro_session');
+      }
+
+      window.location.href = 'Dashboard.html';
+    });
+
+    // ── Pre-fill remembered email ─────────────────────────────────
+    const session = JSON.parse(localStorage.getItem('exampro_session') || 'null');
+    if (session) $('email').value = session.email;
+  </script>
+</body>
+
+</html>

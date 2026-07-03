@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile — ExamPro</title>
+  <link rel="stylesheet" href="profile.css" />
+</head>
+
+<body>
+
+  <!-- Animated background mesh -->
+  <div class="bg-mesh">
+    <div class="bg-dot"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+     SIDEBAR
+  ══════════════════════════════════════════ -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">⚡</div>
+      <span class="brand-name">ExamPro</span>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-label">Menu</span>
+      <a href="Dashboard.html" class="nav-item">
+        <span class="nav-icon">🏠</span>Dashboard
+      </a>
+      <a href="exam_page.html" class="nav-item">
+        <span class="nav-icon">📝</span>Start Exam
+      </a>
+      <a href="history.html" class="nav-item">
+        <span class="nav-icon">📊</span>History
+      </a>
+      <span class="nav-label">Account</span>
+      <a href="profile.html" class="nav-item active">
+        <span class="nav-icon">👤</span>Profile
+      </a>
+      <a href="admin.html" class="nav-item">
+        <span class="nav-icon">🛡️</span>Admin Panel
+      </a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebarAvatar">?</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">—</div>
+        <div class="user-role">Student</div>
+      </div>
+    </div>
+    <button class="logout-btn" id="logoutBtn">
+      <span class="nav-icon">🚪</span>Sign out
+    </button>
+  </aside>
+
+  <!-- ══════════════════════════════════════════
+     MAIN
+  ══════════════════════════════════════════ -->
+  <main class="main">
+
+    <div class="topbar">
+      <div>
+        <div class="page-super">Manage your credentials & preferences</div>
+        <h1 class="page-title">My Profile</h1>
+      </div>
+    </div>
+
+    <!-- ── PROFILE INFO CARD ──────────────────────── -->
+    <div class="profile-hero-card">
+      <div class="hero-avatar-wrap">
+        <div class="hero-avatar" id="heroAvatar">?</div>
+      </div>
+      <div class="hero-details">
+        <h2 class="hero-name" id="heroName">—</h2>
+        <p class="hero-email" id="heroEmail">—</p>
+        <span class="role-badge">Student Account</span>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat-item">
+          <span class="hs-val" id="statAttempts">0</span>
+          <span class="hs-lbl">Total Attempts</span>
+        </div>
+        <div class="hero-stat-item">
+          <span class="hs-val" id="statBestScore">—</span>
+          <span class="hs-lbl">Best Score</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FORM GRID ────────────────────────────── -->
+    <div class="profile-grid">
+
+      <!-- Edit profile panel -->
+      <section class="profile-card">
+        <h3 class="card-title">Account Details</h3>
+        <form id="detailsForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First name *</label>
+              <input type="text" id="firstName" required />
+              <span class="err-msg" id="firstErr"></span>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last name *</label>
+              <input type="text" id="lastName" required />
+              <span class="err-msg" id="lastErr"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" />
+            <span class="err-msg" id="phoneErr"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="centerSelect">Preferred exam center *</label>
+            <select id="centerSelect" required>
+              <option value="">Select a center…</option>
+              <option value="london-center">London Assessment Center</option>
+              <option value="new-york-center">New York Testing Center</option>
+              <option value="tokyo-center">Tokyo Technology Lab</option>
+              <option value="mumbai-center">Mumbai Learning Academy</option>
+            </select>
+            <span class="err-msg" id="centerErr"></span>
+          </div>
+
+          <button type="submit" class="btn-primary" id="saveDetailsBtn">
+            <span class="btn-text">Save Changes</span>
+            <span class="btn-spinner"></span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Change password panel -->
+      <section class="profile-card">
+        <h3 class="card-title">Change Password</h3>
+        <form id="passwordForm" novalidate>
+          <div class="form-group password-field">
+            <label for="currentPassword">Current password *</label>
+            <input type="password" id="currentPassword" required />
+            <button type="button" class="eye-btn" data-target="currentPassword">👁️</button>
+            <span class="err-msg" id="currentPassErr"></span>
+          </div>
+
+          <div class="form-group password-field">
+            <label for="newPassword">New password *</label>
+            <input type="password" id="newPassword" required />
+            <button type="button" class="eye-btn" data-target="newPassword">👁️</button>
+            <div class="strength-meter">
+              <div class="strength-bar" id="strengthBar"></div>
+            </div>
+            <span class="strength-text" id="strengthText">Too weak</span>
+            <span class="err-msg" id="newPassErr"></span>
+          </div>
+
+          <div class="form-group password-field">
+            <label for="confirmPassword">Confirm new password *</label>
+            <input type="password" id="confirmPassword" required />
+            <button type="button" class="eye-btn" data-target="confirmPassword">👁️</button>
+            <span class="err-msg" id="confirmPassErr"></span>
+          </div>
+
+          <button type="submit" class="btn-primary" id="savePassBtn">
+            <span class="btn-text">Update Password</span>
+            <span class="btn-spinner"></span>
+          </button>
+        </form>
+      </section>
+
+    </div>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="profile.js"></script>
+</body>
+
+</html>

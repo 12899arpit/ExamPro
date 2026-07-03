@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — ExamPro</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Signup-specific overrides */
+    body {
+      overflow-y: auto;        /* allow page to scroll */
+      align-items: flex-start; /* card starts at top so it's reachable when tall */
+      padding: 40px 16px;      /* breathing room top/bottom + horizontal gutters */
+      min-height: 100vh;
+    }
+
+    @media (min-height: 860px) {
+      body {
+        align-items: center;   /* center on screens tall enough to fit the whole card */
+        padding: 40px 16px;
+      }
+    }
+
+    .card {
+      max-width: 440px;
+      width: 100%;             /* never stretch beyond viewport width */
+      margin: 0 auto;          /* keep centered horizontally */
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Animated background -->
+  <div class="bg-mesh">
+    <div class="bg-dot"></div>
+  </div>
+
+  <div class="card">
+    <!-- Success overlay -->
+    <div class="success-overlay" id="successOverlay">
+      <div class="success-icon">✓</div>
+      <div class="success-title">Account created!</div>
+      <div class="success-sub">Redirecting you to login…</div>
+      <div class="redirect-bar">
+        <div class="redirect-bar-fill"></div>
+      </div>
+    </div>
+
+    <!-- Brand -->
+    <div class="brand">
+      <div class="brand-icon">⚡</div>
+      <span class="brand-name">ExamPro</span>
+    </div>
+
+    <h1 class="page-title">Create account</h1>
+    <p class="page-sub">Set up your ExamPro profile in seconds</p>
+
+    <!-- Form -->
+    <form id="signupForm" novalidate>
+
+      <!-- Name row -->
+      <div class="row-2">
+        <div class="field" id="fieldFirstName">
+          <input type="text" id="firstName" placeholder="first" autocomplete="given-name">
+          <label for="firstName">First name</label>
+          <span class="field-msg" id="firstNameMsg">Required.</span>
+        </div>
+        <div class="field" id="fieldLastName">
+          <input type="text" id="lastName" placeholder="last" autocomplete="family-name">
+          <label for="lastName">Last name</label>
+          <span class="field-msg" id="lastNameMsg">Required.</span>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="field" id="fieldEmail">
+        <input type="email" id="email" placeholder="email" autocomplete="email">
+        <label for="email">Email address</label>
+        <span class="field-msg" id="emailMsg">Enter a valid email.</span>
+      </div>
+
+      <!-- Phone -->
+      <div class="field" id="fieldPhone">
+        <input type="tel" id="phone" placeholder="phone" autocomplete="tel">
+        <label for="phone">Phone number</label>
+        <span class="field-msg" id="phoneMsg">Enter a valid phone number.</span>
+      </div>
+
+      <!-- Password -->
+      <div class="field" id="fieldPassword">
+        <input type="password" id="password" placeholder="password" autocomplete="new-password">
+        <label for="password">Password</label>
+        <button type="button" class="eye-btn" id="eyeBtn1" aria-label="Toggle password">
+          <svg id="eyeIcon1" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+        <span class="field-msg" id="passwordMsg">Use 8+ chars with a number.</span>
+      </div>
+
+      <!-- Strength meter -->
+      <div class="strength-wrap" id="strengthWrap" style="display:none">
+        <div class="strength-bars">
+          <div class="strength-bar" id="bar1"></div>
+          <div class="strength-bar" id="bar2"></div>
+          <div class="strength-bar" id="bar3"></div>
+          <div class="strength-bar" id="bar4"></div>
+        </div>
+        <span class="strength-label" id="strengthLabel">Weak</span>
+      </div>
+
+      <!-- Confirm password -->
+      <div class="field" id="fieldConfirm">
+        <input type="password" id="confirm" placeholder="confirm" autocomplete="new-password">
+        <label for="confirm">Confirm password</label>
+        <button type="button" class="eye-btn" id="eyeBtn2" aria-label="Toggle confirm password">
+          <svg id="eyeIcon2" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+        <span class="field-msg" id="confirmMsg">Passwords don't match.</span>
+      </div>
+
+      <!-- Exam center picker -->
+      <p style="font-size:12px;color:var(--text-3);margin-bottom:10px;padding-left:2px;">Select your exam center</p>
+      <div class="center-options">
+        <div class="center-option" data-val="center-north" onclick="pickCenter(this)">
+          <span class="icon">🏫</span>
+          <span class="label">North Campus</span>
+        </div>
+        <div class="center-option" data-val="center-south" onclick="pickCenter(this)">
+          <span class="icon">🏛️</span>
+          <span class="label">South Campus</span>
+        </div>
+        <div class="center-option" data-val="center-east" onclick="pickCenter(this)">
+          <span class="icon">🎓</span>
+          <span class="label">East Wing</span>
+        </div>
+        <div class="center-option" data-val="center-online" onclick="pickCenter(this)">
+          <span class="icon">💻</span>
+          <span class="label">Online</span>
+        </div>
+      </div>
+      <input type="hidden" id="centerSelect">
+      <p class="field-msg" id="centerMsg" style="opacity:0;margin-top:-8px;margin-bottom:12px;display:block;">Please
+        select a center.</p>
+
+      <!-- Submit -->
+      <button type="submit" class="btn-primary" id="signupBtn">
+        <span class="btn-text">Create account</span>
+        <span class="btn-spinner"><span class="spinner"></span></span>
+      </button>
+
+      <p class="switch-text">Already have an account? <a href="login_page.html">Sign in</a></p>
+    </form>
+  </div>
+
+  <script>
+    // ── Helpers ──────────────────────────────────────────────────
+    const $ = id => document.getElementById(id);
+    const fieldEl = id => $('field' + id.charAt(0).toUpperCase() + id.slice(1));
+
+    function setError(id, msg) {
+      const w = fieldEl(id); if (!w) return;
+      w.classList.add('error'); w.classList.remove('success');
+      const m = $(id + 'Msg'); if (m && msg) m.textContent = msg;
+      if (m) { m.style.opacity = '1'; m.style.transform = 'translateY(0)'; }
+    }
+    function setSuccess(id) {
+      const w = fieldEl(id); if (!w) return;
+      w.classList.remove('error'); w.classList.add('success');
+      const m = $(id + 'Msg'); if (m) { m.style.opacity = '0'; }
+    }
+    function clearState(id) {
+      const w = fieldEl(id); if (!w) return;
+      w.classList.remove('error', 'success');
+      const m = $(id + 'Msg'); if (m) m.style.opacity = '0';
+    }
+
+    // ── Eye toggles ───────────────────────────────────────────────
+    const eyeOpen = `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>`;
+    const eyeClose = `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>`;
+
+    function makeEye(btn, input, icon) {
+      let vis = false;
+      $(btn).addEventListener('click', () => {
+        vis = !vis;
+        $(input).type = vis ? 'text' : 'password';
+        $(icon).innerHTML = vis ? eyeClose : eyeOpen;
+      });
+    }
+    makeEye('eyeBtn1', 'password', 'eyeIcon1');
+    makeEye('eyeBtn2', 'confirm', 'eyeIcon2');
+
+    // ── Password strength ─────────────────────────────────────────
+    function calcStrength(p) {
+      let s = 0;
+      if (p.length >= 8) s++;
+      if (/[A-Z]/.test(p)) s++;
+      if (/[0-9]/.test(p)) s++;
+      if (/[^A-Za-z0-9]/.test(p)) s++;
+      return s; // 0-4
+    }
+    const levels = ['', 'weak', 'fair', 'good', 'strong'];
+    const labels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+
+    $('password').addEventListener('input', () => {
+      const p = $('password').value;
+      const wrap = $('strengthWrap');
+      if (!p) { wrap.style.display = 'none'; return; }
+      wrap.style.display = 'block';
+      const s = calcStrength(p);
+      for (let i = 1; i <= 4; i++) {
+        const b = $('bar' + i);
+        b.className = 'strength-bar';
+        if (i <= s) b.classList.add(levels[s]);
+      }
+      const lbl = $('strengthLabel');
+      lbl.textContent = labels[s] || 'Weak';
+      lbl.className = 'strength-label ' + (levels[s] || 'weak');
+
+      if ($('fieldPassword').classList.contains('error')) validatePassword(false);
+      if ($('confirm').value) validateConfirm(false);
+    });
+
+    // ── Center picker ─────────────────────────────────────────────
+    function pickCenter(el) {
+      document.querySelectorAll('.center-option').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      $('centerSelect').value = el.dataset.val;
+      $('centerMsg').style.opacity = '0';
+    }
+
+    // ── Validation ────────────────────────────────────────────────
+    function validateFirst(show) {
+      const v = $('firstName').value.trim();
+      if (!v) { show && setError('firstName', 'First name is required.'); return false; }
+      setSuccess('firstName'); return true;
+    }
+    function validateLast(show) {
+      const v = $('lastName').value.trim();
+      if (!v) { show && setError('lastName', 'Last name is required.'); return false; }
+      setSuccess('lastName'); return true;
+    }
+    function validateEmail(show) {
+      const v = $('email').value.trim();
+      if (!v) { show && setError('email', 'Email is required.'); return false; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { setError('email', 'Enter a valid email.'); return false; }
+      setSuccess('email'); return true;
+    }
+    function validatePhone(show) {
+      const v = $('phone').value.trim().replace(/\s/g, '');
+      if (!v) { show && setError('phone', 'Phone is required.'); return false; }
+      if (!/^[+\d]{7,15}$/.test(v)) { setError('phone', 'Enter a valid phone number.'); return false; }
+      setSuccess('phone'); return true;
+    }
+    function validatePassword(show) {
+      const v = $('password').value;
+      if (!v) { show && setError('password', 'Password is required.'); return false; }
+      if (v.length < 8) { setError('password', 'Use at least 8 characters.'); return false; }
+      if (!/\d/.test(v)) { setError('password', 'Include at least one number.'); return false; }
+      setSuccess('password'); return true;
+    }
+    function validateConfirm(show) {
+      const v = $('confirm').value;
+      if (!v) { show && setError('confirm', 'Please confirm your password.'); return false; }
+      if (v !== $('password').value) { setError('confirm', 'Passwords don\'t match.'); return false; }
+      setSuccess('confirm'); return true;
+    }
+
+    // Real-time blur
+    ['firstName', 'lastName', 'email', 'phone', 'password', 'confirm'].forEach(id => {
+      const inp = $(id);
+      inp.addEventListener('blur', () => {
+        ({
+          firstName: validateFirst, lastName: validateLast, email: validateEmail,
+          phone: validatePhone, password: validatePassword, confirm: validateConfirm
+        })[id](true);
+      });
+      inp.addEventListener('input', () => {
+        const fn = ({
+          firstName: validateFirst, lastName: validateLast, email: validateEmail,
+          phone: validatePhone, password: validatePassword, confirm: validateConfirm
+        })[id];
+        if (fieldEl(id)?.classList.contains('error')) fn(false);
+      });
+    });
+
+    // ── Ripple ────────────────────────────────────────────────────
+    document.querySelectorAll('.btn-primary').forEach(btn => {
+      btn.addEventListener('click', function (e) {
+        const r = document.createElement('span');
+        r.className = 'ripple';
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - rect.left - size / 2}px;top:${e.clientY - rect.top - size / 2}px`;
+        this.appendChild(r);
+        setTimeout(() => r.remove(), 600);
+      });
+    });
+
+    // ── Submit ────────────────────────────────────────────────────
+    $('signupForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const ok = [
+        validateFirst(true), validateLast(true), validateEmail(true),
+        validatePhone(true), validatePassword(true), validateConfirm(true)
+      ].every(Boolean);
+
+      let centerOk = true;
+      if (!$('centerSelect').value) {
+        $('centerMsg').textContent = 'Please select an exam center.';
+        $('centerMsg').style.opacity = '1';
+        centerOk = false;
+      }
+      if (!ok || !centerOk) return;
+
+      const btn = $('signupBtn');
+      btn.classList.add('loading');
+      await new Promise(r => setTimeout(r, 1200));
+
+      // Save to localStorage
+      const users = JSON.parse(localStorage.getItem('exampro_users') || '[]');
+      const email = $('email').value.trim().toLowerCase();
+      if (users.find(u => u.email === email)) {
+        btn.classList.remove('loading');
+        setError('email', 'An account with this email already exists.');
+        return;
+      }
+      users.push({
+        firstName: $('firstName').value.trim(),
+        lastName: $('lastName').value.trim(),
+        email,
+        phone: $('phone').value.trim(),
+        center: $('centerSelect').value,
+        password: $('password').value
+      });
+      localStorage.setItem('exampro_users', JSON.stringify(users));
+
+      btn.classList.remove('loading');
+      $('successOverlay').classList.add('show');
+
+      setTimeout(() => { window.location.href = 'login_page.html'; }, 2200);
+    });
+  </script>
+</body>
+
+</html>

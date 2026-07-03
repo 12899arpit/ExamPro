@@ -1,0 +1,741 @@
+/* ============================================================
+   EXAMPRO — SHARED DESIGN SYSTEM
+   Premium dark-mode with glassmorphism + micro-animations
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+/* ── Tokens ────────────────────────────────────────────────── */
+:root {
+  --bg-base: #0b0f1a;
+  --bg-mid: #111827;
+  --glass-bg: rgba(255, 255, 255, 0.045);
+  --glass-border: rgba(255, 255, 255, 0.10);
+
+  --accent: #6366f1;
+  /* indigo */
+  --accent-2: #8b5cf6;
+  /* violet */
+  --accent-grad: linear-gradient(135deg, #6366f1, #8b5cf6);
+  --danger: #f87171;
+  --success: #34d399;
+  --warn: #fbbf24;
+
+  --text-1: #f1f5f9;
+  --text-2: #94a3b8;
+  --text-3: #64748b;
+
+  --radius-card: 24px;
+  --radius-inp: 14px;
+  --radius-btn: 50px;
+
+  --font-head: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  --shadow-card: 0 32px 64px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--glass-border);
+  --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.25);
+}
+
+/* ── Reset ─────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── Base ──────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  background: var(--bg-base);
+  color: var(--text-1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── Animated mesh background ──────────────────────────────── */
+.bg-mesh {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-mesh::before,
+.bg-mesh::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+.bg-mesh::before {
+  width: 480px;
+  height: 480px;
+  background: rgba(99, 102, 241, 0.18);
+  top: -120px;
+  left: -80px;
+}
+
+.bg-mesh::after {
+  width: 360px;
+  height: 360px;
+  background: rgba(139, 92, 246, 0.14);
+  bottom: -80px;
+  right: -60px;
+  animation-delay: -7s;
+}
+
+.bg-dot {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  background: rgba(52, 211, 153, 0.07);
+  border-radius: 50%;
+  filter: blur(60px);
+  top: 55%;
+  left: 60%;
+  animation: drift 18s ease-in-out infinite alternate;
+  animation-delay: -3s;
+}
+
+@keyframes drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+
+  to {
+    transform: translate(40px, 30px) scale(1.1);
+  }
+}
+
+/* ── Card ──────────────────────────────────────────────────── */
+.card {
+  position: relative;
+  z-index: 1;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  padding: 44px 40px 40px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: var(--shadow-card);
+  animation: slideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Brand header ──────────────────────────────────────────── */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--accent-grad);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+}
+
+.brand-name {
+  font-family: var(--font-head);
+  font-size: 18px;
+  font-weight: 700;
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.3px;
+}
+
+/* ── Page title ────────────────────────────────────────────── */
+.page-title {
+  font-family: var(--font-head);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-1);
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+
+.page-sub {
+  font-size: 14px;
+  color: var(--text-2);
+  margin-bottom: 32px;
+}
+
+/* ── Floating label inputs ─────────────────────────────────── */
+.field {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.field label {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: var(--text-3);
+  pointer-events: none;
+  transition: all 0.2s ease;
+  background: transparent;
+  padding: 0 4px;
+}
+
+.field input:focus~label,
+.field input:not(:placeholder-shown)~label {
+  top: 0;
+  font-size: 11px;
+  color: var(--accent);
+  background: var(--bg-base);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 14px 16px;
+  padding-right: 46px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1.5px solid var(--glass-border);
+  border-radius: var(--radius-inp);
+  color: var(--text-1);
+  font-family: var(--font-body);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  appearance: none;
+}
+
+.field input::placeholder {
+  color: transparent;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--accent);
+  background: rgba(99, 102, 241, 0.07);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.field.error input,
+.field.error select {
+  border-color: var(--danger);
+}
+
+.field.error input:focus,
+.field.error select:focus {
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.15);
+}
+
+.field.success input {
+  border-color: var(--success);
+}
+
+/* Eye toggle */
+.field .eye-btn {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-3);
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+  padding: 2px;
+}
+
+.field .eye-btn:hover {
+  color: var(--text-1);
+}
+
+/* Inline error / hint */
+.field-msg {
+  font-size: 12px;
+  margin-top: 5px;
+  padding-left: 4px;
+  min-height: 16px;
+  display: block;
+  color: var(--danger);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: all 0.2s;
+}
+
+.field.error .field-msg {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Select field styling ──────────────────────────────────── */
+.field select {
+  color: var(--text-2);
+}
+
+.field select.selected {
+  color: var(--text-1);
+}
+
+.field select option {
+  background: #1e293b;
+  color: var(--text-1);
+}
+
+.select-arrow {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--text-3);
+}
+
+/* ── Password strength ─────────────────────────────────────── */
+.strength-wrap {
+  margin-top: -6px;
+  margin-bottom: 16px;
+}
+
+.strength-bars {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 5px;
+}
+
+.strength-bar {
+  flex: 1;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+  transition: background 0.3s;
+}
+
+.strength-bar.weak {
+  background: var(--danger);
+}
+
+.strength-bar.fair {
+  background: var(--warn);
+}
+
+.strength-bar.good {
+  background: #60a5fa;
+}
+
+.strength-bar.strong {
+  background: var(--success);
+}
+
+.strength-label {
+  font-size: 11px;
+  color: var(--text-3);
+  transition: color 0.3s;
+}
+
+.strength-label.weak {
+  color: var(--danger);
+}
+
+.strength-label.fair {
+  color: var(--warn);
+}
+
+.strength-label.good {
+  color: #60a5fa;
+}
+
+.strength-label.strong {
+  color: var(--success);
+}
+
+/* ── Row utilities ─────────────────────────────────────────── */
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* ── Remember me / checkbox ─────────────────────────────────── */
+.row-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  margin-top: -4px;
+}
+
+.check-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-2);
+  cursor: pointer;
+  user-select: none;
+}
+
+.check-label input[type="checkbox"] {
+  display: none;
+}
+
+.check-box {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--glass-border);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.check-label input:checked~.check-box {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.check-box svg {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.check-label input:checked~.check-box svg {
+  opacity: 1;
+}
+
+.forgot-link {
+  font-size: 13px;
+  color: var(--accent);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.forgot-link:hover {
+  opacity: 0.75;
+}
+
+/* ── Button ─────────────────────────────────────────────────── */
+.btn-primary {
+  width: 100%;
+  padding: 15px;
+  background: var(--accent-grad);
+  color: white;
+  border: none;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-head);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 28px rgba(99, 102, 241, 0.5);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Ripple */
+.btn-primary .ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(0);
+  animation: ripple 0.55s linear;
+  pointer-events: none;
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Loading state */
+.btn-primary.loading {
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.btn-primary .btn-text {
+  transition: opacity 0.2s;
+}
+
+.btn-primary .btn-spinner {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-primary.loading .btn-text {
+  opacity: 0;
+}
+
+.btn-primary.loading .btn-spinner {
+  display: flex;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Switch link ─────────────────────────────────────────────── */
+.switch-text {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 13.5px;
+  color: var(--text-2);
+}
+
+.switch-text a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.switch-text a:hover {
+  opacity: 0.75;
+}
+
+/* ── Divider ─────────────────────────────────────────────────── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--glass-border);
+}
+
+/* ── Success overlay ─────────────────────────────────────────── */
+.success-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.success-overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.success-icon {
+  width: 64px;
+  height: 64px;
+  background: rgba(52, 211, 153, 0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.success-title {
+  font-family: var(--font-head);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--success);
+}
+
+.success-sub {
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.redirect-bar {
+  width: 120px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.redirect-bar-fill {
+  height: 100%;
+  background: var(--success);
+  border-radius: 99px;
+  animation: fill 2s linear forwards;
+}
+
+@keyframes fill {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+/* ── Center option icons ─────────────────────────────────────── */
+.center-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.center-option {
+  border: 1.5px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 12px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.center-option:hover {
+  border-color: var(--accent);
+  background: rgba(99, 102, 241, 0.08);
+}
+
+.center-option.active {
+  border-color: var(--accent);
+  background: rgba(99, 102, 241, 0.15);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.center-option .icon {
+  font-size: 20px;
+}
+
+.center-option .label {
+  font-size: 12px;
+  color: var(--text-2);
+  font-weight: 500;
+}
+
+.center-option.active .label {
+  color: var(--accent);
+}
+
+/* hidden real select synced via JS */
+#centerSelect {
+  display: none;
+}
+
+/* ── Scrollbar (for signup page taller card) ───────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--glass-border);
+  border-radius: 99px;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .card {
+    margin: 20px;
+    padding: 36px 24px 32px;
+  }
+
+  .row-2 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .center-options {
+    grid-template-columns: 1fr 1fr;
+  }
+}

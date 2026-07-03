@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — ExamPro</title>
+  <link rel="stylesheet" href="DashBoard_page.css">
+</head>
+
+<body>
+
+  <!-- Animated background mesh -->
+  <div class="bg-mesh">
+    <div class="bg-dot"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+     SIDEBAR
+══════════════════════════════════════════ -->
+  <aside class="sidebar">
+    <!-- Brand -->
+    <div class="sidebar-brand">
+      <div class="brand-icon">⚡</div>
+      <span class="brand-name">ExamPro</span>
+    </div>
+
+    <!-- Nav -->
+    <nav class="sidebar-nav">
+      <span class="nav-label">Menu</span>
+
+      <a href="#" class="nav-item active">
+        <span class="nav-icon">🏠</span>
+        Dashboard
+      </a>
+      <a href="exam_page.html" class="nav-item">
+        <span class="nav-icon">📝</span>
+        Start Exam
+        <span class="nav-badge">New</span>
+      </a>
+      <a href="history.html" class="nav-item">
+        <span class="nav-icon">📊</span>
+        History
+      </a>
+
+      <span class="nav-label">Account</span>
+      <a href="profile.html" class="nav-item" id="profileNav">
+        <span class="nav-icon">👤</span>
+        Profile
+      </a>
+      <a href="admin.html" class="nav-item">
+        <span class="nav-icon">🛡️</span>
+        Admin Panel
+      </a>
+    </nav>
+
+    <!-- User card -->
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebarAvatar">?</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Loading…</div>
+        <div class="user-role">Student</div>
+      </div>
+    </div>
+
+    <!-- Logout -->
+    <button class="logout-btn" id="logoutBtn">
+      <span class="nav-icon">🚪</span>
+      Sign out
+    </button>
+  </aside>
+
+  <!-- ══════════════════════════════════════════
+     MOBILE TOP BAR
+══════════════════════════════════════════ -->
+  <div class="mobile-topbar">
+    <div class="sidebar-brand" style="margin:0">
+      <div class="brand-icon">⚡</div>
+      <span class="brand-name">ExamPro</span>
+    </div>
+    <button class="logout-btn" id="logoutBtnMobile" style="width:auto;margin:0;padding:8px 12px;">🚪</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+     MAIN CONTENT
+══════════════════════════════════════════ -->
+  <main class="main">
+
+    <!-- Top bar -->
+    <div class="topbar">
+      <div class="topbar-greet">
+        <div class="label">Good <span id="timeOfDay">morning</span></div>
+        <h1 id="greetName">Welcome back <span class="wave">👋</span></h1>
+      </div>
+      <div class="topbar-meta">
+        <div class="time-pill">
+          <span class="dot"></span>
+          <span id="liveClock">--:--</span>
+          &nbsp;·&nbsp;
+          <span id="liveDate">--</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── STATS ───────────────────────────────── -->
+    <div class="section-label">Your stats</div>
+    <div class="stats-grid">
+
+      <div class="stat-card">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-value" id="statAttempts">0</div>
+        <div class="stat-label">Total Attempts</div>
+        <div class="stat-delta flat" id="deltaAttempts">— no exams yet</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">🏆</div>
+        <div class="stat-value" id="statBest">—</div>
+        <div class="stat-label">Best Score</div>
+        <div class="stat-delta flat" id="deltaBest">— no scores yet</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-value" id="statLast">—</div>
+        <div class="stat-label">Last Score</div>
+        <div class="stat-delta flat" id="deltaLast">— no scores yet</div>
+      </div>
+
+    </div>
+
+    <!-- ── ACTION CARDS ──────────────────────── -->
+    <div class="section-label" style="margin-top:36px">Quick actions</div>
+    <div class="action-grid">
+
+      <a href="exam_page.html" class="action-card exam">
+        <div class="action-card-icon">📝</div>
+        <div class="action-card-title">Start Exam</div>
+        <div class="action-card-desc">Begin a new timed test. Your answers are auto-saved every 30 seconds.</div>
+        <div class="action-card-arrow">↗</div>
+      </a>
+
+      <a href="history.html" class="action-card history">
+        <div class="action-card-icon">📊</div>
+        <div class="action-card-title">View History</div>
+        <div class="action-card-desc">Review past attempts, score breakdowns, and question-level feedback.</div>
+        <div class="action-card-arrow">↗</div>
+      </a>
+
+      <a href="profile.html" class="action-card profile" id="profileCard">
+        <div class="action-card-icon">👤</div>
+        <div class="action-card-title">My Profile</div>
+        <div class="action-card-desc">Update your details, change your exam center, or reset your password.</div>
+        <div class="action-card-arrow">↗</div>
+      </a>
+
+    </div>
+
+    <!-- ── QUICK TIPS ────────────────────────── -->
+    <div class="section-label" style="margin-top:36px">Tips for success</div>
+    <div class="tips-grid">
+
+      <div class="tip-item">
+        <div class="tip-num">1</div>
+        <p class="tip-text"><strong>Read every question twice.</strong> Many marks are lost to misreading, especially in
+          multiple-choice sections where all options look plausible.</p>
+      </div>
+
+      <div class="tip-item">
+        <div class="tip-num">2</div>
+        <p class="tip-text"><strong>Manage your time actively.</strong> Divide total time by number of questions before
+          you start — flag hard ones and return to them last.</p>
+      </div>
+
+      <div class="tip-item">
+        <div class="tip-num">3</div>
+        <p class="tip-text"><strong>Review before submitting.</strong> The final 5 minutes should be spent checking
+          unanswered and flagged questions, not rushing new ones.</p>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+  <script>
+    // ── Auth guard ───────────────────────────────────────────────
+    // Check localStorage (remember me) then sessionStorage (tab-only login)
+    const rawSession = localStorage.getItem('exampro_session') || sessionStorage.getItem('exampro_session');
+    const session = rawSession ? JSON.parse(rawSession) : null;
+    const users = JSON.parse(localStorage.getItem('exampro_users') || '[]');
+
+    // Resolve full user object from registered users list
+    let currentUser = null;
+    if (session) {
+      currentUser = users.find(u => u.email === session.email) || session;
+    }
+    // No session → back to login
+    if (!currentUser) {
+      window.location.href = 'login_page.html';
+    }
+
+    // ── Personalise greeting ─────────────────────────────────────
+    const firstName = (currentUser.firstName || currentUser.name || 'Student').split(' ')[0];
+    document.getElementById('greetName').innerHTML = `${firstName} <span class="wave">👋</span>`;
+    document.getElementById('sidebarName').textContent = firstName + ' ' + (currentUser.lastName || '');
+    document.getElementById('sidebarAvatar').textContent = firstName.charAt(0).toUpperCase();
+
+    // ── Time of day greeting ─────────────────────────────────────
+    const h = new Date().getHours();
+    const tod = h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening';
+    document.getElementById('timeOfDay').textContent = tod;
+
+    // ── Live clock ───────────────────────────────────────────────
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('liveClock').textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('liveDate').textContent = now.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // ── Load stats from localStorage ────────────────────────────
+    function loadStats() {
+      const key = 'exampro_results_' + (currentUser.email || '');
+      const results = JSON.parse(localStorage.getItem(key) || '[]');
+
+      const attemptsEl = document.getElementById('statAttempts');
+      const bestEl = document.getElementById('statBest');
+      const lastEl = document.getElementById('statLast');
+      const dAttempts = document.getElementById('deltaAttempts');
+      const dBest = document.getElementById('deltaBest');
+      const dLast = document.getElementById('deltaLast');
+
+      if (!results.length) return;
+
+      const scores = results.map(r => r.score);
+      const best = Math.max(...scores);
+      const last = scores[scores.length - 1];
+      const prevLast = scores.length > 1 ? scores[scores.length - 2] : null;
+
+      // Animate count-up for attempts
+      let c = 0;
+      const target = results.length;
+      const inc = Math.ceil(target / 20);
+      const tick = setInterval(() => {
+        c = Math.min(c + inc, target);
+        attemptsEl.textContent = c;
+        if (c >= target) clearInterval(tick);
+      }, 40);
+      dAttempts.textContent = `across ${results.length} session${results.length > 1 ? 's' : ''}`;
+      dAttempts.className = 'stat-delta flat';
+
+      bestEl.textContent = best + '%';
+      dBest.className = 'stat-delta ' + (best >= 70 ? 'up' : 'down');
+      dBest.textContent = best >= 70 ? '↑ Above pass threshold' : '↓ Below pass threshold';
+
+      lastEl.textContent = last + '%';
+      if (prevLast !== null) {
+        const diff = last - prevLast;
+        dLast.className = 'stat-delta ' + (diff >= 0 ? 'up' : 'down');
+        dLast.textContent = (diff >= 0 ? '↑ +' : '↓ ') + diff + '% vs previous';
+      } else {
+        dLast.className = 'stat-delta flat';
+        dLast.textContent = '— first attempt';
+      }
+    }
+    loadStats();
+
+    // ── Logout ───────────────────────────────────────────────────
+    function doLogout() {
+      localStorage.removeItem('exampro_session');
+      sessionStorage.removeItem('exampro_session');
+      window.location.href = 'login_page.html';
+    }
+    document.getElementById('logoutBtn').addEventListener('click', doLogout);
+    document.getElementById('logoutBtnMobile').addEventListener('click', doLogout);
+  </script>
+
+</body>
+
+</html>

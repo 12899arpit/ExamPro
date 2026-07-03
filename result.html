@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Result — ExamPro</title>
+  <link rel="stylesheet" href="result.css" />
+</head>
+
+<body>
+
+  <!-- Background mesh -->
+  <div class="bg-mesh"></div>
+
+  <!-- Brand bar -->
+  <header class="brand-bar">
+    <a href="Dashboard.html" class="brand">
+      <div class="brand-icon">⚡</div>
+      <span class="brand-name">ExamPro</span>
+    </a>
+    <a href="Dashboard.html" class="back-link">← Dashboard</a>
+  </header>
+
+  <!-- Main content -->
+  <main class="result-main">
+
+    <!-- ── Score hero ── -->
+    <section class="hero-card" id="heroCard">
+      <div class="ring-wrap">
+        <svg class="ring-svg" viewBox="0 0 120 120">
+          <circle class="ring-track" cx="60" cy="60" r="52" />
+          <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52"
+            style="stroke-dasharray:0 327" />
+        </svg>
+        <div class="ring-inner">
+          <div class="ring-pct" id="ringPct">0%</div>
+          <div class="ring-label" id="ringLabel">—</div>
+        </div>
+      </div>
+
+      <div class="hero-info">
+        <h1 class="hero-title" id="heroTitle">Exam Result</h1>
+        <p class="hero-sub" id="heroSub">Loading your result…</p>
+
+        <div class="stat-chips">
+          <div class="chip">
+            <span class="chip-val green" id="chipCorrect">—</span>
+            <span class="chip-lbl">Correct</span>
+          </div>
+          <div class="chip">
+            <span class="chip-val red" id="chipWrong">—</span>
+            <span class="chip-lbl">Wrong</span>
+          </div>
+          <div class="chip">
+            <span class="chip-val amber" id="chipSkipped">—</span>
+            <span class="chip-lbl">Skipped</span>
+          </div>
+          <div class="chip">
+            <span class="chip-val blue" id="chipTime">—</span>
+            <span class="chip-lbl">Time taken</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="exam_page.html" class="btn-primary" id="retakeBtn">↺ Retake Exam</a>
+          <button class="btn-ghost" id="shareBtn">⬆ Share Score</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Category breakdown ── -->
+    <section class="section-card" id="breakdownCard">
+      <h2 class="section-title">Category Breakdown</h2>
+      <div class="category-list" id="categoryList"></div>
+    </section>
+
+    <!-- ── Answer review ── -->
+    <section class="section-card" id="reviewCard">
+      <div class="review-header">
+        <h2 class="section-title">Answer Review</h2>
+        <div class="filter-tabs">
+          <button class="tab active" data-filter="all">All</button>
+          <button class="tab" data-filter="correct">✓ Correct</button>
+          <button class="tab" data-filter="wrong">✗ Wrong</button>
+          <button class="tab" data-filter="skipped">— Skipped</button>
+        </div>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </section>
+
+  </main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="result.js"></script>
+</body>
+
+</html>
